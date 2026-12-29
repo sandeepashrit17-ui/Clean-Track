@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanTrack - Public Washroom Monitoring</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #087f8c;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+nav {
+    background: #065b65;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg,#087f8c,#14b8a6);
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    color: #087f8c;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+button {
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #065b65;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.stat {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    background: #e0f2f1;
+}
+
+.stat h3 {
+    font-size: 26px;
+    color: #087f8c;
+}
+
+.alert {
+    background: #fff1f2;
+    border-left: 5px solid #ef4444;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 7px;
+}
+
+.resolved {
+    background: #dcfce7;
+    border-left-color: #16a34a;
+}
+
+.status {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+footer {
+    background: #065b65;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚻 CleanTrack</h1>
+    <p>Smart Public Washroom Monitoring System</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#dashboard">Staff Dashboard</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Clean Washrooms, Healthy Communities!</h2>
+    <p>Report cleanliness issues and help us maintain hygienic public washrooms.</p>
+</section>
+
+<div class="container">
+
+    <!-- STATUS -->
+    <section class="card">
+        <h2>📊 Monitoring Dashboard</h2>
+        <div class="stats">
+            <div class="stat">
+                <h3 id="total">0</h3>
+                <p>Total Reports</p>
+            </div>
+            <div class="stat">
+                <h3 id="pending">0</h3>
+                <p>Pending Cleaning</p>
+            </div>
+            <div class="stat">
+                <h3 id="completed">0</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK FORM -->
+    <section class="card" id="feedback">
+        <h2>📝 User Feedback Form</h2>
+
+        <form id="feedbackForm">
+
+            <label>User Name</label>
+            <input type="text" id="username"
+                   placeholder="Enter your name" required>
+
+            <label>Washroom Location</label>
+            <select id="location" required>
+                <option value="">Select location</option>
+                <option>Bus Stand</option>
+                <option>Railway Station</option>
+                <option>Shopping Mall</option>
+                <option>College</option>
+                <option>Public Park</option>
+            </select>
+
+            <label>Cleanliness Rating</label>
+            <select id="rating" required>
+                <option value="">Select rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Very Poor</option>
+            </select>
+
+            <label>Problem Type</label>
+            <select id="problem" required>
+                <option value="">Select problem</option>
+                <option>Dirty Floor</option>
+                <option>Bad Smell</option>
+                <option>Water Problem</option>
+                <option>Full Dustbin</option>
+                <option>Dirty Toilet</option>
+                <option>Other</option>
+            </select>
+
+            <label>Additional Comments</label>
+            <textarea id="comments"
+                      placeholder="Describe the problem..."></textarea>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <!-- STAFF DASHBOARD -->
+    <section class="card" id="dashboard">
+        <h2>🔔 Staff Alert Dashboard</h2>
+        <p>Cleaning requests submitted by users appear here.</p>
+        <div id="alerts">
+            <p>No cleaning alerts yet.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 CleanTrack | Smart Public Washroom Monitoring System</p>
+    <p>Cleanliness is everyone's responsibility!</p>
+</footer>
+
+<script>
+
+// Store reports
+let reports = JSON.parse(
+    localStorage.getItem("cleanTrackReports") || "[]"
+);
+
+// Display reports
+function displayReports() {
+
+    let alerts = document.getElementById("alerts");
+
+    alerts.innerHTML = "";
+
+    let pending = 0;
+    let completed = 0;
+
+    reports.forEach((report, index) => {
+
+        if (report.status === "Pending") pending++;
+        else completed++;
+
+        let div = document.createElement("div");
+
+        div.className = report.status === "Completed"
+            ? "alert resolved"
+            : "alert";
+
+        let title = document.createElement("h3");
+        title.textContent = "🚨 " + report.problem;
+
+        let details = document.createElement("p");
+        details.textContent =
+            "User: " + report.username +
+            " | Location: " + report.location;
+
+        let rating = document.createElement("p");
+        rating.textContent = "Rating: " + report.rating + "/5";
+
+        let comments = document.createElement("p");
+        comments.textContent = "Comments: " + report.comments;
+
+        let status = document.createElement("p");
+        status.className = "status";
+        status.textContent = "Status: " + report.status;
+
+        div.append(title, details, rating, comments, status);
+
+        if (report.status === "Pending") {
+
+            let btn = document.createElement("button");
+            btn.textContent = "Mark as Cleaned";
+
+            btn.onclick = function() {
+                reports[index].status = "Completed";
+                saveReports();
+            };
+
+            div.appendChild(btn);
+        }
+
+        alerts.appendChild(div);
+    });
+
+    if (reports.length === 0) {
+        alerts.textContent = "No cleaning alerts yet.";
+    }
+
+    document.getElementById("total").textContent =
+        reports.length;
+
+    document.getElementById("pending").textContent =
+        pending;
+
+    document.getElementById("completed").textContent =
+        completed;
+}
+
+// Save reports
+function saveReports() {
+    localStorage.setItem(
+        "cleanTrackReports",
+        JSON.stringify(reports)
+    );
+    displayReports();
+}
+
+// Submit feedback
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let report = {
+        username: document.getElementById("username").value,
+        location: document.getElementById("location").value,
+        rating: document.getElementById("rating").value,
+        problem: document.getElementById("problem").value,
+        comments: document.getElementById("comments").value,
+        status: "Pending"
+    };
+
+    reports.push(report);
+
+    saveReports();
+
+    document.getElementById("message").textContent =
+        "✅ Feedback submitted! Cleaning request has been added.";
+
+    this.reset();
+
+});
+
+displayReports();
+
+</script>
+
+</body>
+</html>
